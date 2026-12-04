@@ -826,6 +826,27 @@ edF6byMgXSzgOWYuRPXwmHpBQV0GiexQUAxVyUzaVWfil69LaFfXaw==
             },
         )
 
+    def test_transaction_parse_deposit_fee(self):
+        lines = self.wise_parse_transaction(
+            """{
+            "type": "CREDIT",
+            "date": "2000-01-01T00:00:00.000Z",
+            "amount": {"value": 2393.89, "currency": "USD"},
+            "totalFees": {"value": 6.11, "currency": "USD"},
+            "details": {
+                "type": "DEPOSIT",
+                "description": "Received money from SENDER with reference REF-XYZ",
+                "senderName": "SENDER",
+                "paymentReference": "REF-XYZ"
+            },
+            "exchangeDetails": null,
+            "referenceNumber": "TRANSFER-123456789"
+}"""
+        )
+        self.assertEqual(len(lines), 2)
+        self.assertEqual(lines[0]["amount"], "2400.00")
+        self.assertEqual(lines[1]["amount"], "-6.11")
+
     def test_transaction_parse_10(self):
         lines = self.wise_parse_transaction(
             """{

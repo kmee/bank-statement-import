@@ -187,7 +187,10 @@ class OnlineBankStatementProviderWise(models.Model):
         amount = transaction["amount"]
         amount_value = amount.get("value", 0)
         fees_value = total_fees.get("value", Decimal())
-        if transaction_type == "CREDIT" and details.get("type") == "MONEY_ADDED":
+        if transaction_type == "CREDIT" and details.get("type") in (
+            "MONEY_ADDED",
+            "DEPOSIT",
+        ):
             fees_value = fees_value.copy_negate()
         else:
             fees_value = fees_value.copy_sign(amount_value)
