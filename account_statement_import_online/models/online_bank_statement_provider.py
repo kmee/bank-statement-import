@@ -170,11 +170,12 @@ class OnlineBankStatementProvider(models.Model):
     @api.depends("service", "journal_id.name")
     def _compute_name(self):
         """We can have multiple providers/journals for the same service."""
+        services = dict(self._fields["service"]._description_selection(self.env))
         for provider in self:
             provider.name = " ".join(
                 [
                     provider.journal_id.name if provider.journal_id else "",
-                    provider.service or "",
+                    services.get(provider.service, provider.service or ""),
                 ]
             )
 
