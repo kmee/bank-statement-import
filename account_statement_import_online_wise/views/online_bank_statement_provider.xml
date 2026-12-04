@@ -35,7 +35,7 @@
                         string="Profile"
                         widget="dynamic_dropdown"
                         options="{'values': 'values_wise_profile'}"
-                        context="{'api_key': password, 'api_base': api_base}"
+                        context="{'api_key': password, 'api_base': api_base, 'depending_on': [api_base, password]}"
                         required="service == 'transferwise' and id"
                     />
                 </group>
